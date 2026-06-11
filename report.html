@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Report Issue</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#f5f9ff;
+    }
+
+    nav{
+      width:100%;
+      height:80px;
+      background:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0 80px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .logo{
+      font-size:24px;
+      font-weight:bold;
+      color:#0b57d0;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:#222;
+      font-weight:600;
+    }
+
+    .container{
+      width:100%;
+      min-height:90vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px 20px;
+    }
+
+    .form-box{
+      width:100%;
+      max-width:700px;
+      background:white;
+      padding:40px;
+      border-radius:25px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .form-box h1{
+      text-align:center;
+      margin-bottom:10px;
+      color:#0b57d0;
+    }
+
+    .form-box p{
+      text-align:center;
+      color:#666;
+      margin-bottom:30px;
+    }
+
+    .input-group{
+      margin-bottom:20px;
+    }
+
+    .input-group label{
+      display:block;
+      margin-bottom:8px;
+      font-weight:bold;
+    }
+
+    .input-group input,
+    .input-group select,
+    .input-group textarea{
+      width:100%;
+      padding:15px;
+      border:1px solid #ccc;
+      border-radius:12px;
+      font-size:16px;
+    }
+
+    textarea{
+      resize:none;
+      height:120px;
+    }
+
+    .submit-btn{
+      width:100%;
+      padding:16px;
+      border:none;
+      background:#0b57d0;
+      color:white;
+      font-size:18px;
+      border-radius:14px;
+      cursor:pointer;
+      margin-top:10px;
+      transition:0.3s;
+    }
+
+    .submit-btn:hover{
+      opacity:0.9;
+    }
+
+    .success-message{
+      margin-top:20px;
+      padding:15px;
+      background:#d4edda;
+      color:#155724;
+      border-radius:10px;
+      display:none;
+      text-align:center;
+      font-weight:bold;
+    }
+
+    @media(max-width:768px){
+
+      nav{
+        flex-direction:column;
+        height:auto;
+        padding:20px;
+        gap:20px;
+      }
+
+      .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .form-box{
+        padding:25px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">
+      Civic Issues Reporting System
+    </div>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="report.html">Report</a>
+      <a href="track.html">Track</a>
+      <a href="#">About</a>
+    </div>
+
+  </nav>
+
+  <!-- FORM SECTION -->
+
+  <div class="container">
+
+    <div class="form-box">
+
+      <h1>Report Civic Issue</h1>
+
+      <p>
+        Submit your local civic complaints quickly and efficiently.
+      </p>
+
+      <form id="complaintForm">
+
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" id="name" placeholder="Enter your name" required>
+        </div>
+
+        <div class="input-group">
+          <label>City</label>
+          <input type="text" id="city" placeholder="Enter your city" required>
+        </div>
+
+        <div class="input-group">
+          <label>Issue Type</label>
+
+          <select id="issueType">
+            <option>Garbage Issue</option>
+            <option>Road Damage</option>
+            <option>Street Light Problem</option>
+            <option>Water Leakage</option>
+            <option>Drainage Problem</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>Description</label>
+
+          <textarea id="description" placeholder="Describe the issue clearly..." required></textarea>
+        </div>
+
+        <div class="input-group">
+          <label>Upload Image</label>
+          <input type="file" id="image">
+        </div>
+
+        <button type="submit" class="submit-btn">
+          Submit Complaint
+        </button>
+
+      </form>
+
+      <div id="successMessage" class="success-message"></div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+document.getElementById("complaintForm").addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let city = document.getElementById("city").value;
+    let issueType = document.getElementById("issueType").value;
+
+    // Save data for track.html
+    localStorage.setItem("name", name);
+    localStorage.setItem("city", city);
+    localStorage.setItem("issueType", issueType);
+    localStorage.setItem("status", "Pending");
+
+    alert("Complaint Submitted Successfully!");
+
+    // Open track page
+    window.location.href = "track.html";
+
+});
+
+</script>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</body>
+</html>
